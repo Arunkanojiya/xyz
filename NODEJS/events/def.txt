@@ -1,0 +1,8 @@
+events → Event handling
+
+This module lets you create, listen, and respond to custom events — just like browser events, but in Node.js.
+
+Key features:
+*Create your own event emitter
+*Listen for events with .on()
+*Trigger events with .emit()

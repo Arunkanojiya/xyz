@@ -1,0 +1,86 @@
+# /app
+
+# src/
+# public/
+# package.json
+
+# build/      <-- generated after npm run build
+# then folder become  => /app/build
+
+# because React converts:
+
+# src code
+# ↓
+# npm run build
+# ↓
+# Optimized HTML + JS + CSS
+# ↓
+# build folder
+
+# Example:
+
+# build
+
+# index.html
+# static/
+
+# static/js/main.js
+# static/css/main.css
+
+# Why copy this folder?
+
+# Because Nginx does NOT understand React source code.
+
+# Nginx only serves:
+
+# HTML
+# CSS
+# JS
+# Images
+
+# So we copy:
+
+# from:
+
+# /app/build
+
+# to:
+
+# /usr/share/nginx/html
+
+
+
+
+
+
+// backend
+# this is most normal dockerfile for backend created using javascript. it will install all the dependencies and run the backend code in docker container. but the size of the image will be larger because it will include all the dependencies and source code. this will also take more time to build the image because it will copy all the files to the container before installing the dependencies. this is not a good practice for production environment because it will increase the size of the image and slow down the build process. to avoid the image size and speed up the build process we can use multi-stage build. in multi-stage build we will first build the code and then copy only the necessary files to the final image. this will help to reduce the size of the image and speed up the build process.
+
+# FROM node:22-alpine
+# WORKDIR /app
+# COPY package.json ./
+# RUN npm install
+# COPY . .
+# EXPOSE 2000
+# CMD ["node", "index.js"]
+
+
+
+#if backend is created using typescript then this code will help for backend to run in docker container. it will first build the typescript code and then run the compiled javascript code. this will help to reduce the size of the image and speed up the build process.
+
+# FROM node:20-alpine AS builder
+# WORKDIR /build
+# COPY package.json package.json
+# COPY package-lock.json package-lock.json
+# RUN npm install
+# COPY . .
+# RUN npm run build
+# FROM node:20-alpine AS runner
+# WORKDIR /app
+# COPY --from=builder /build/dist ./dist
+# COPY --from=builder /build/package.json ./package.json
+# COPY --from=builder /build/node_modules ./node_modules
+# COPY --from=builder /build/dist ./dist
+
+# CMD ["node", "dist/index.js"]
+

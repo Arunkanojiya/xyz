@@ -1,0 +1,9 @@
+1. path → File paths
+
+This module helps you work with file and directory paths in a way that’s cross-platform (works on Windows, Mac, Linux without worrying about \ vs /).
+
+Key features:
+*Join multiple path segments into one
+*Get file extensions
+*Extract file names
+*Normalize messy paths

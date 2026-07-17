@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cristian Munoz - Product Designer Portfolio" />
+  <title>Product Designer - Cristian Munoz</title>
+  <style>
+    :root {
+      --primary: #ffffff;
+      --secondary: #000000;
+      --highlight: #ff7a00;
+      --accent: #ff005c;
+      --bg-dark: #0f0f0f;
+      --gradient: linear-gradient(to right, #ff7a00, #ff005c);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-dark);
+      color: var(--primary);
+      line-height: 1.6;
+    }
+
+    header,
+    footer {
+      background: #000;
+      padding: 1rem 2rem;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+
+    header h1 span {
+      color: var(--highlight);
+    }
+
+    .socials {
+      margin-top: 0.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--highlight);
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      margin-top: 1.2rem;
+      background: var(--gradient);
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 0.3rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .socials a {
+      margin-right: 1rem;
+      color: var(--primary);
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      background: #1a1a1a;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .stats div span {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--highlight);
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .portfolio .card {
+      background: #1a1a1a;
+      padding: 1.2rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .skills .card {
+      background: #1a1a1a;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .skills h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .testimonial {
+      background: var(--gradient);
+      text-align: center;
+      padding: 2rem;
+      border-radius: 1rem;
+      color: #fff;
+      margin: 2rem 0;
+      font-style: italic;
+    }
+
+    .testimonial strong {
+      display: block;
+      margin-top: 1rem;
+      font-style: normal;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    footer nav {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    footer nav a {
+      color: #ccc;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>PRODUCT DESIGNER <span>CRISTIAN MUNOZ</span></h1>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn">🔗</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="GitHub">💻</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1><span>PRODUCT DESIGNER</span> CRISTIAN MUNOZ</h1>
+        <p>Download CV</p>
+      </div>
+      <img src="https://via.placeholder.com/300" alt="Desk with laptop" style="border-radius: 1rem; max-width: 100%;" />
+    </section>
+
+    <section class="stats">
+      <div>
+        <span>90%</span>
+        Job Success
+      </div>
+      <div>
+        <span>25,000</span>
+        Figma Duplicates
+      </div>
+      <div>
+        <span>2K</span>
+        Finished Works
+      </div>
+    </section>
+
+    <section class="portfolio">
+      <div class="card">Chaintech Product</div>
+      <div class="card">Chaintech Product</div>
+      <div class="card">Chaintech Product</div>
+      <div class="card">Chaintech Product</div>
+      <div class="card">Chaintech Product</div>
+      <div class="card">Chaintech Product</div>
+    </section>
+
+    <section class="skills">
+      <div class="card">
+        <h3>UX Design - 97%</h3>
+        <p>Understanding and designing experiences that users love.</p>
+      </div>
+      <div class="card">
+        <h3>UI Design - 97%</h3>
+        <p>Crafting intuitive, aesthetic user interfaces.</p>
+      </div>
+      <div class="card">
+        <h3>UX Design - 97%</h3>
+        <p>Focus on wireframes, flows, and feedback systems.</p>
+      </div>
+      <div class="card">
+        <h3>UI Design - 97%</h3>
+        <p>Implementing pixel-perfect layouts across devices.</p>
+      </div>
+    </section>
+
+    <section class="testimonial">
+      <blockquote>
+        <p>"Working with this freelancer has been great. His attention to detail is unparalleled and finished all work ahead of schedule. Will gladly send more work and I do not hesitate to recommend him to you on your project also."</p>
+        <strong>- Kaleb Lechtenberg</strong>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>"Ensure that my portfolio reaches you wherever I share my social networks. Let’s work together! 💬"</p>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Skills</a>
+        <a href="#">About</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+
+</html>

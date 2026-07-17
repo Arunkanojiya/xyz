@@ -1,0 +1,495 @@
+[
+  {
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2021,
+    "price": 25000,
+    "fuelType": "Petrol",
+    "mileage": 20000,
+    "color": "Silver",
+    "features": ["Air Conditioning", "Bluetooth", "Navigation"],
+    "dealer": {
+      "name": "City Motors",
+      "location": "New York",
+      "rating": 4.6
+    }
+  },
+  {
+    "make": "Honda",
+    "model": "Accord",
+    "year": 2019,
+    "price": 21000,
+    "fuelType": "Diesel",
+    "mileage": 35000,
+    "color": "Black",
+    "features": ["Leather Seats", "Bluetooth", "Cruise Control"],
+    "dealer": {
+      "name": "AutoHub",
+      "location": "Chicago",
+      "rating": 4.4
+    }
+  },
+  {
+    "make": "Tesla",
+    "model": "Model Y",
+    "year": 2023,
+    "price": 48000,
+    "fuelType": "Electric",
+    "mileage": 5000,
+    "color": "White",
+    "features": ["Autopilot", "Heated Seats", "Panoramic Roof"],
+    "dealer": {
+      "name": "Electric World",
+      "location": "San Francisco",
+      "rating": 4.9
+    }
+  },
+  {
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2018,
+    "price": 30000,
+    "fuelType": "Diesel",
+    "mileage": 60000,
+    "color": "Blue",
+    "features": ["Tow Package", "Bluetooth", "Backup Camera"],
+    "dealer": {
+      "name": "Muscle Cars",
+      "location": "Texas",
+      "rating": 4.3
+    }
+  },
+  {
+    "make": "Hyundai",
+    "model": "Sonata",
+    "year": 2020,
+    "price": 19000,
+    "fuelType": "Petrol",
+    "mileage": 28000,
+    "color": "Gray",
+    "features": ["Air Conditioning", "Navigation", "Cruise Control"],
+    "dealer": {
+      "name": "Budget Cars",
+      "location": "Florida",
+      "rating": 4.0
+    }
+  },
+  {
+    "make": "BMW",
+    "model": "X5",
+    "year": 2022,
+    "price": 60000,
+    "fuelType": "Petrol",
+    "mileage": 12000,
+    "color": "Black",
+    "features": ["Leather Seats", "Navigation", "Sport Mode"],
+    "dealer": {
+      "name": "Luxury Wheels",
+      "location": "California",
+      "rating": 4.8
+    }
+  },
+  {
+    "make": "Nissan",
+    "model": "Altima",
+    "year": 2017,
+    "price": 14000,
+    "fuelType": "Petrol",
+    "mileage": 65000,
+    "color": "Red",
+    "features": ["Air Conditioning", "Bluetooth", "Backup Camera"],
+    "dealer": {
+      "name": "East Coast Cars",
+      "location": "New Jersey",
+      "rating": 4.1
+    }
+  },
+  {
+    "make": "Chevrolet",
+    "model": "Malibu",
+    "year": 2016,
+    "price": 13000,
+    "fuelType": "Diesel",
+    "mileage": 70000,
+    "color": "White",
+    "features": ["Cruise Control", "Bluetooth", "Heated Seats"],
+    "dealer": {
+      "name": "American Auto",
+      "location": "Ohio",
+      "rating": 3.8
+    }
+  },
+  {
+    "make": "Kia",
+    "model": "Sportage",
+    "year": 2021,
+    "price": 22000,
+    "fuelType": "Petrol",
+    "mileage": 23000,
+    "color": "Green",
+    "features": ["Air Conditioning", "Backup Camera", "Bluetooth"],
+    "dealer": {
+      "name": "Budget Cars",
+      "location": "Florida",
+      "rating": 4.2
+    }
+  },
+  {
+    "make": "Mercedes",
+    "model": "C-Class",
+    "year": 2023,
+    "price": 55000,
+    "fuelType": "Petrol",
+    "mileage": 8000,
+    "color": "Silver",
+    "features": ["Leather Seats", "Navigation", "Heated Seats"],
+    "dealer": {
+      "name": "Luxury Wheels",
+      "location": "California",
+      "rating": 4.9
+    }
+  },
+  {
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "price": 18000,
+    "fuelType": "Petrol",
+    "mileage": 30000,
+    "color": "White",
+    "features": ["Air Conditioning", "Bluetooth", "Backup Camera"],
+    "dealer": {
+      "name": "City Motors",
+      "location": "New York",
+      "rating": 4.5
+    }
+  },
+  {
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2021,
+    "price": 22000,
+    "fuelType": "Diesel",
+    "mileage": 25000,
+    "color": "Black",
+    "features": ["Leather Seats", "Bluetooth", "Cruise Control"],
+    "dealer": {
+      "name": "AutoHub",
+      "location": "Chicago",
+      "rating": 4.2
+    }
+  },
+  {
+    "make": "Tesla",
+    "model": "Model 3",
+    "year": 2022,
+    "price": 40000,
+    "fuelType": "Electric",
+    "mileage": 15000,
+    "color": "Red",
+    "features": ["Autopilot", "Heated Seats", "Navigation"],
+    "dealer": {
+      "name": "Electric World",
+      "location": "San Francisco",
+      "rating": 4.9
+    }
+  },
+  {
+    "make": "Ford",
+    "model": "Mustang",
+    "year": 2019,
+    "price": 28000,
+    "fuelType": "Petrol",
+    "mileage": 40000,
+    "color": "Blue",
+    "features": ["Sport Mode", "Bluetooth", "Backup Camera"],
+    "dealer": {
+      "name": "Muscle Cars",
+      "location": "Texas",
+      "rating": 4.7
+    }
+  },
+  {
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2018,
+    "price": 15000,
+    "fuelType": "Petrol",
+    "mileage": 50000,
+    "color": "Gray",
+    "features": ["Air Conditioning", "Bluetooth", "Cruise Control"],
+    "dealer": {
+      "name": "Budget Cars",
+      "location": "Florida",
+      "rating": 3.9
+    }
+  }
+]
+
+Find the average price of all "Petrol" cars.
+
+db.info.aggregate([
+  {$match:{fuelType:"Petrol"},{$group:{
+    _id:null,average:{
+      $avg:"price"
+    }
+  }}}
+])
+
+
+
+
+db.info.insertMany(
+[
+  {
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2021,
+    "price": 25000,
+    "fuelType": "Petrol",
+    "mileage": 20000,
+    "color": "Silver",
+    "features": ["Air Conditioning", "Bluetooth", "Navigation"],
+    "dealer": {
+      "name": "City Motors",
+      "location": "New York",
+      "rating": 4.6
+    }
+  },
+  {
+    "make": "Honda",
+    "model": "Accord",
+    "year": 2019,
+    "price": 21000,
+    "fuelType": "Diesel",
+    "mileage": 35000,
+    "color": "Black",
+    "features": ["Leather Seats", "Bluetooth", "Cruise Control"],
+    "dealer": {
+      "name": "AutoHub",
+      "location": "Chicago",
+      "rating": 4.4
+    }
+  },
+  {
+    "make": "Tesla",
+    "model": "Model Y",
+    "year": 2023,
+    "price": 48000,
+    "fuelType": "Electric",
+    "mileage": 5000,
+    "color": "White",
+    "features": ["Autopilot", "Heated Seats", "Panoramic Roof"],
+    "dealer": {
+      "name": "Electric World",
+      "location": "San Francisco",
+      "rating": 4.9
+    }
+  },
+  {
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2018,
+    "price": 30000,
+    "fuelType": "Diesel",
+    "mileage": 60000,
+    "color": "Blue",
+    "features": ["Tow Package", "Bluetooth", "Backup Camera"],
+    "dealer": {
+      "name": "Muscle Cars",
+      "location": "Texas",
+      "rating": 4.3
+    }
+  },
+  {
+    "make": "Hyundai",
+    "model": "Sonata",
+    "year": 2020,
+    "price": 19000,
+    "fuelType": "Petrol",
+    "mileage": 28000,
+    "color": "Gray",
+    "features": ["Air Conditioning", "Navigation", "Cruise Control"],
+    "dealer": {
+      "name": "Budget Cars",
+      "location": "Florida",
+      "rating": 4.0
+    }
+  },
+  {
+    "make": "BMW",
+    "model": "X5",
+    "year": 2022,
+    "price": 60000,
+    "fuelType": "Petrol",
+    "mileage": 12000,
+    "color": "Black",
+    "features": ["Leather Seats", "Navigation", "Sport Mode"],
+    "dealer": {
+      "name": "Luxury Wheels",
+      "location": "California",
+      "rating": 4.8
+    }
+  },
+  {
+    "make": "Nissan",
+    "model": "Altima",
+    "year": 2017,
+    "price": 14000,
+    "fuelType": "Petrol",
+    "mileage": 65000,
+    "color": "Red",
+    "features": ["Air Conditioning", "Bluetooth", "Backup Camera"],
+    "dealer": {
+      "name": "East Coast Cars",
+      "location": "New Jersey",
+      "rating": 4.1
+    }
+  },
+  {
+    "make": "Chevrolet",
+    "model": "Malibu",
+    "year": 2016,
+    "price": 13000,
+    "fuelType": "Diesel",
+    "mileage": 70000,
+    "color": "White",
+    "features": ["Cruise Control", "Bluetooth", "Heated Seats"],
+    "dealer": {
+      "name": "American Auto",
+      "location": "Ohio",
+      "rating": 3.8
+    }
+  },
+  {
+    "make": "Kia",
+    "model": "Sportage",
+    "year": 2021,
+    "price": 22000,
+    "fuelType": "Petrol",
+    "mileage": 23000,
+    "color": "Green",
+    "features": ["Air Conditioning", "Backup Camera", "Bluetooth"],
+    "dealer": {
+      "name": "Budget Cars",
+      "location": "Florida",
+      "rating": 4.2
+    }
+  },
+  {
+    "make": "Mercedes",
+    "model": "C-Class",
+    "year": 2023,
+    "price": 55000,
+    "fuelType": "Petrol",
+    "mileage": 8000,
+    "color": "Silver",
+    "features": ["Leather Seats", "Navigation", "Heated Seats"],
+    "dealer": {
+      "name": "Luxury Wheels",
+      "location": "California",
+      "rating": 4.9
+    }
+  },
+  {
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "price": 18000,
+    "fuelType": "Petrol",
+    "mileage": 30000,
+    "color": "White",
+    "features": ["Air Conditioning", "Bluetooth", "Backup Camera"],
+    "dealer": {
+      "name": "City Motors",
+      "location": "New York",
+      "rating": 4.5
+    }
+  },
+  {
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2021,
+    "price": 22000,
+    "fuelType": "Diesel",
+    "mileage": 25000,
+    "color": "Black",
+    "features": ["Leather Seats", "Bluetooth", "Cruise Control"],
+    "dealer": {
+      "name": "AutoHub",
+      "location": "Chicago",
+      "rating": 4.2
+    }
+  },
+  {
+    "make": "Tesla",
+    "model": "Model 3",
+    "year": 2022,
+    "price": 40000,
+    "fuelType": "Electric",
+    "mileage": 15000,
+    "color": "Red",
+    "features": ["Autopilot", "Heated Seats", "Navigation"],
+    "dealer": {
+      "name": "Electric World",
+      "location": "San Francisco",
+      "rating": 4.9
+    }
+  },
+  {
+    "make": "Ford",
+    "model": "Mustang",
+    "year": 2019,
+    "price": 28000,
+    "fuelType": "Petrol",
+    "mileage": 40000,
+    "color": "Blue",
+    "features": ["Sport Mode", "Bluetooth", "Backup Camera"],
+    "dealer": {
+      "name": "Muscle Cars",
+      "location": "Texas",
+      "rating": 4.7
+    }
+  },
+  {
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2018,
+    "price": 15000,
+    "fuelType": "Petrol",
+    "mileage": 50000,
+    "color": "Gray",
+    "features": ["Air Conditioning", "Bluetooth", "Cruise Control"],
+    "dealer": {
+      "name": "Budget Cars",
+      "location": "Florida",
+      "rating": 3.9
+    }
+  }
+]
+)
+
+
+
+
+
+db.library.aggregate([
+  {
+    $lookup:{
+      from:"students",
+      localField:"student_id",
+      foreignField:"_id",
+      as:"Student"
+    }
+  },
+  {
+    $replaceRoot:{
+      newRoot:{
+        $mergeObjects:[
+         { $arrayElemAt:["$Student",0]},
+          "$$ROOT"
+        ]
+      }
+    }
+  }
+])

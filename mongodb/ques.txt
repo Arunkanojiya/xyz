@@ -1,0 +1,240 @@
+Easy (but not trivial)
+========================
+Find all cars manufactured after the year 2020.
+db.information.find({year:{$gt:2020}})
+
+Find cars with a price less than $20,000 but mileage less than 40,000.
+ db.information.find({price:{$lt:20000},mileage:{$lt:40000}})
+
+Find all cars where the fuelType is "Petrol" and the color is "White".
+db.information.find({fuelType:"Petrol", color:"White"})
+
+Find all cars that have the feature "Bluetooth".
+db.information.find({ features: "Bluetooth" })
+
+Find cars sold by dealers with a rating greater than 4.5.
+db.information.find({"dealer.rating":{$gt:4.5}})
+
+Find the car models that are "Tesla" or "Ford".
+ db.information.find({"make":{$in:["Tesla","Ford"]}})
+
+
+Find all cars whose dealer is located in "Texas".
+db.information.find({"dealer.location":"texas"})
+
+
+Find cars that have both "Backup Camera" and "Air Conditioning" in features.
+db.information.find({"features":{$in:["Air Conditioning","Backup Camera"]}})
+
+Find all cars that are not "Diesel".
+ db.information.find({"fuelType":{$ne:"Diesel"}})
+
+Find cars priced between $18,000 and $30,000
+db.information.find({"price":{$gte:18000,$lte:30000}})
+
+
+medium
+===========
+Count how many cars each fuelType has.
+db.information.aggregate([
+  { $group: { _id: "$fuelType", count: { $sum: 1 } } }
+])
+
+
+Find the average price of all "Petrol" cars.
+db.information.aggregate([{$match:{fuelType:"Petrol"}},{$group:{_id:null,averagePrice:{$avg:"$price"}}}])
+
+
+Find the maximum and minimum mileage across all cars.
+ db.information.aggregate([{$group:{_id:null,minMileage:{$min:"$mileage"}, maxMileage:{$max:"$mileage"}}}])
+
+Group cars by make and show the total count for each.
+db.information.aggregate([
+  {
+    $group:{
+      _id:"$make",
+      totalCount:{
+        $sum:1
+      }
+    }
+  }
+])
+//if sort in descending
+
+db.information.aggregate([
+  {
+    $group:{
+      _id:"$make",
+      totalCount:{
+        $sum:1
+      }
+    }
+  },
+  {$sort:{totalCount:-1}}
+])
+
+
+Find dealers with more than 1 car in the dataset.
+db.info.aggregate([{$group:{_id:"$dealer.name", totalCars:{$sum:1}}},{$match:{totalCars:{$gt:1}}}])
+
+
+Get all cars and show only make, model, and price (exclude _id).
+db.info.aggregate([{$project:{make:1,model:1,price:1,_id:0}}])
+
+
+Find all cars that have "Cruise Control" but not "Bluetooth".
+db.info.find({features:{$all:["Cruise Control"],$nin:["Bluetooth"]}})
+
+
+Find all cars where the dealer rating is less than 4 but price is greater than $18,000.
+1.db.info.find({"dealer.rating":{$lte:4},"price":{$gt:18000}})
+2.db.information.aggregate([
+  {
+    $match: {
+      "dealer.rating": { $lt: 4 },   // dealer rating < 4
+      price: { $gt: 18000 }          // price > 18000
+    }
+  }
+])
+
+
+Find cars where mileage / year is less than 10,000 (efficiency check).
+
+Sort cars by price descending and return the top 3.
+db.info.aggregate([{$sort:{price:-1}},{$limit:3}])
+
+
+
+
+Hard
+===========
+Find the dealer name and average rating of all dealers grouped by location.
+db.info.aggregate([
+  {
+    $group: {
+      _id: "$dealer.location",                
+      dealers: { $addToSet: "$dealer.name" }, 
+      averageRating: { $avg: "$dealer.rating" } 
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      location: "$_id",
+      dealers: 1,
+      averageRating: 1
+    }
+  }
+])
+
+
+Find cars where the features array has more than 2 items.
+db.info.find({ features: { $size: 3 } }) 
+
+
+Find all cars and add a computed field pricePerMile = price / mileage.
+db.info.aggregate([{$addFields:{pricePerMile:{$divide:["$price","$mileage"]}}}])
+
+
+Find the most expensive car for each fuelType.
+ANS:
+db.info.aggregate([{$group:{_id:"$fuelType",maxPrice:{$max:"$price"},car:{$first:"$price"}}}])
+db.info.aggregate([{$group:{_id:"$fuelType",maxPrice:{$max:"$price"}}}])
+
+
+Find the car with the second-highest price.
+ANS: db.info.aggregate([{$sort:{price:-1}},{$skip:1},{$limit:1}])
+
+Find all cars where the dealer rating is higher than the average dealer rating.
+ANS:
+db.info.aggregate([
+  { $group: { _id: null, avgRating: { $avg: "$dealer.rating" } } }
+]).toArray()[0];
+
+db.info.find({
+  "dealer.rating": { $gt: 4.413333333333333 }
+})
+
+
+
+Group cars by year and show the average mileage per year.
+ANS:
+db.info.aggregate([{$group:{_id:"$year",averageMileage:{$avg:"$mileage"}}},{$project:{_id:0,year:"$_id",averageMileage:1}},{$sort:{year:1}}])
+
+Find all cars with the feature "Bluetooth" and project only make, model, and dealer name.
+ANS:
+db.info.aggregate([{$match:{features:"Bluetooth"}},{$project:{make:1,model:1,"dealer.name":1}}])
+
+db.info.find(
+  { features: "Bluetooth" },              
+  { make: 1, model: 1, "dealer.name": 1, _id: 0 } 
+)
+
+
+
+Find all unique dealer locations.
+db.info.distinct("dealer.location")
+
+db.info.aggregate([
+  { $group: { _id: "$dealer.location" } },
+  { $project: { _id: 0, location: "$_id" } }
+])
+
+
+Find cars that don’t have "Navigation" in their features.
+db.info.find({ features: { $nin: ["Navigation"] } })
+
+
+
+Advanced
+============
+Group cars by dealer location and show the average car price in each location.
+ANS:
+db.info.aggregate([{$group:{_id:"$dealer.location",average:{$avg:"$price"}}},{$project:{_id:0,location:"$_id",average:1}}])
+
+
+Find the cheapest car for each dealer.
+db.info.aggregate([
+  { $sort: { price: 1 } },
+  { $limit: 1 },
+  { $project: { _id: 0, make: 1, model: 1, price: 1, dealer: 1 } }
+])
+
+
+db.info.aggregate([
+  { $sort: { price: 1 } },
+  { $limit: 1 },
+  { $project: { _id: 0, make: 1, model: 1, price: 1, dealer: 1 } }
+])
+
+db.info.aggregate([{$group:{_id:"$dealer.name",cheaperCar:{$min:"$price"},car:{$first:"$make"}}},{$project:{_id:0,make:"$_id", cheaperCar:1, car:1}}])
+
+
+Find the top 2 dealers with the highest average rating.
+ db.info.aggregate([{$group:{_id:"$dealer.name",averageRating:{$avg:"$dealer.rating"}}},{$sort:{averageRating:-1}},{$limit:2},{$project:{_id:0,dealer:"$_id",averageRating:1}}])
+
+Find all cars where the dealer rating is above 4.5 and the price is below the average price.
+
+
+
+Find all cars with both "Bluetooth" and "Cruise Control", and return only their model and dealer.
+Find cars where the year is greater than 2019 and mileage is below 30,000, sorted by price ascending.
+Find all cars grouped by make and count how many unique models each make has.
+Find the percentage of cars for each fuelType.
+Find cars whose dealer rating is at least 4.5 and features contain more than 2 items.
+Find the difference between the highest-priced and lowest-priced car.
+
+
+
+Expert
+=============
+Find the top 2 cars with the lowest pricePerMile ratio.
+Find all cars and classify them into categories "Budget" (< $20,000), "Mid-range" ($20k–30k), "Luxury" (> $30k).
+Find all cars grouped by dealer and show their average mileage.
+Find all cars manufactured in the last 5 years (relative to current date).
+Find the count of cars per dealer location sorted by highest count.
+Create a pipeline that finds the dealer who sells the cheapest "Electric" car.
+Find all cars and return only the fields make, model, dealer.name, and add a computed isExpensive: true if price > $25,000.
+Find cars whose dealer rating is less than the average dealer rating of "New York" dealers.
+Group cars by fuelType and calculate both the average price and total count.
+Find all cars where the features array contains at least one of "Bluetooth", "Navigation", or "Heated Seats".

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="loginpage.css">
+    <title>login page with html</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: black;
+            color: whitesmoke;
+        }
+        h2{
+            text-align: center;
+        }
+        form{
+            width: 35rem;
+            margin:auto;
+            color: whitesmoke;
+        }
+        input{
+            width: 100%;
+            margin: 10px 0;
+            border-radius: 5px;
+            padding: 15px 18px;
+            box-sizing: border-box;   //stoping the over lapping
+        }
+        button{
+            background-color: whitesmoke;
+            /* color: white; */
+            padding: 14px 20px;
+            border-radius: 5px;
+            margin: 7px 0;
+            width: 560px;
+            font-size: 13px;
+
+        }
+        button:hover{
+            opacity:o.6;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Login page with html and css</h1>
+    <form action="">
+        <div class="container">
+            <h3>Sign here</h1>
+                <p>Sign in with the username and password</p>
+        </div> 
+
+            <div class="maincontainer">
+                <!-- username -->
+                <label for="username">Your password:</label>
+                <input type="text" placeholder="Enter the username" name="username" required>
+            <br><br>
+            <!-- password -->
+                <label for="passwowrd">Your password:</label>
+                <input type="pswd" placeholder="Enter the password" name="password" required>
+            </div>
+
+
+            <div class="subcontainer">
+
+                <label >
+                    <input type="checkbox" checked="checked" name="remember">Remember me
+                </label>
+                <!-- forgot password -->
+                <p class="forgotpsw"><a href="#"> Forgot password</a></p>
+
+            </div>
+
+                <!-- Submit button -->
+                <button type="submit" >login</button>
+                <br><br>    
+                <!-- Sign up link -->
+                <p class="Register">Not a member? <a href="#">Register here</a></p>
+            
+
+            
+
+        
+    </form>
+</body>
+</html>

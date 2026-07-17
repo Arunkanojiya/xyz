@@ -1,0 +1,27 @@
+services:
+  client:
+    build: ./client
+    ports: 
+      - "5173:80"
+    environment:
+      API_URL: http://server:2000
+    depends_on:
+      - server
+  server:
+    build: ./server
+    ports:
+      - "2000:2000"
+    environment:
+      MONGO_URL: mongodb://mongodb:27017/crud
+    depends_on:
+      - mongodb
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+
+volumes:
+  mongodb-data:
+  

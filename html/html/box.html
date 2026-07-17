@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+        }
+
+        #main {
+            height: 100%;
+            width: 100%;
+            background-color: azure;
+
+        }
+
+        #nav {
+            height: 100px;
+            width: 100%;
+            padding: 0px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #nav-part1 {
+            display: flex;
+            justify-content: center;
+            align-self: center;
+        }
+
+        #nav h3 {
+            font-size: 17px;
+            border: 1.5px solid black;
+            border-radius: 50px;
+            font-weight: 500;
+            padding: 0px 5px;
+
+        }
+
+        #nav button {
+            padding: 7px 12px;
+            border-radius: 50px;
+            border: 1.5px solid black;
+            font-weight: 500;
+        }
+
+        #btn2 {
+           background-color: orangered;
+           color:white;
+        }
+
+        #nav h1 {
+            font-size: 22px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        #main>h1{
+           font-size: 100px;
+            text-transform: uppercase;
+            top: 50%;
+            left: 50%;
+            position: absolute;
+            transform: translate(-50%,-50%);
+            width: 100%;
+            text-align: center;
+        }
+        img{
+            height: 400px;
+            width: 350px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            border-radius: 50px;
+        }
+        #img1{
+            transform: translate(-50%,-50%) rotate(-30deg);
+        }
+        #img2{
+            transform: translate(-50%,-50%) rotate(-20deg);
+        }
+        #img3{
+            transform: translate(-50%,-50%) rotate(-10deg);
+        }
+        #img4{
+            transform: translate(-50%,-50%) rotate(0deg);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <div id="nav">
+            <div id="nav-part1">
+                <h3>Menu</h3>
+            </div>
+            <div id="nav-part2">
+                <h1>Dentytech</h1>
+            </div>
+            <div id="nav-part3">
+                <button>Login</button>
+                <button id="btn2">Sign up</button>
+            </div>
+        </div>
+        <h1>Our Advantages</h1>
+        <img  id="img1" src="D:\project-2\image\9.jpg" alt="#">
+        <img  id="img2" src="D:\project-2\image\6.jpg" alt="#">
+        <img id="img3"  src="D:\project-2\image\8.jpg" alt="#">
+        <img  id="img4" src="D:\project-2\image\3.jpg" alt="#">
+
+    </div>
+</body>
+
+</html>

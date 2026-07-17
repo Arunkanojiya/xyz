@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Selected value</h2>
+    <select id="choiceSelect">
+        <option value="H">H</option>
+        <option value="T">T</option>
+    </select>
+    <button id="submitBtn">Submit</button>
+    <button id="resetBtn">Reset</button>
+    <table id="resultTable">
+        <tr></tr>
+    </table>
+</body>
+<script>
+    const choiceSelect = document.getElementById('choiceSelect');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn')
+    const resultTable = document.getElementById('resultTable').rows[0]
+
+    let currentColumn = null;
+    let lastvalue = null;
+
+    submitBtn.addEventListener('click',()=>{
+        const selectedValue = choiceSelect.value;
+        if(selectedValue !== lastvalue){
+            currentColumn = document.createElement('td')
+            resultTable.appendChild(currentColumn);
+            lastvalue = selectedValue;
+        }
+
+        const br = document.createElement("div")
+        br.textContent = selectedValue;
+        currentColumn.appendChild(br);
+    })
+
+    resetBtn.addEventListener('click',() =>{
+        resultTable.innerHTML = "<tr></tr>";
+        lastvalue = null;
+        currentColumn= null;
+    })
+
+    
+ </script>
+</html>
+

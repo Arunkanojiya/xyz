@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dropdown Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    select,
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      font-size: 16px;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    td {
+      border: 1px solid #ccc;
+      padding: 5px 10px;
+      text-align: center;
+      min-width: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Select H or T</h2>
+
+  <select id="choice">
+    <option value="H">H</option>
+    <option value="T">T</option>
+  </select>
+
+  <button id="submitBtn">Submit</button>
+  <button id="resetBtn">Reset</button>
+
+  <table id="resultTable">
+    <tr></tr>
+  </table>
+
+  <script>
+    const choiceSelect = document.getElementById('choice');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultTable = document.getElementById('resultTable').rows[0]; // Get the first row of the table
+
+    let currentColumn = null;
+    let lastValue = null;
+
+    submitBtn.addEventListener('click', () => {
+      const selectedValue = choiceSelect.value;
+
+      if (selectedValue !== lastValue) {
+        // Naya column banao
+        currentColumn = document.createElement('td');
+        resultTable.appendChild(currentColumn);
+        lastValue = selectedValue; // Update lastValue to the current selection 
+      }
+
+      // Column me ek new row-like entry add karo
+      // Create a new div to simulate a row
+
+
+      const br = document.createElement('div');
+      br.textContent = selectedValue;
+      currentColumn.appendChild(br);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      resultTable.innerHTML = '<tr></tr>';
+      lastValue = null;
+      currentColumn = null;
+    });
+  </script>
+
+</body>
+
+</html>
